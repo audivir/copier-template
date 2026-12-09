@@ -34,8 +34,17 @@ repos:
       - id: check-merge-conflict
       - id: detect-private-key
       # - id: no-commit-to-branch
+{%- if project_type in ("pyo3", "rust") %}
+      # A Rust inner attribute (`#![cfg(...)]`) opens with `#!`, which these two hooks
+      # read as a shebang. Skip Rust files rather than mark source files executable.
+      - id: check-shebang-scripts-are-executable
+        exclude: \.rs$
+      - id: check-executables-have-shebangs
+        exclude: \.rs$
+{%- else %}
       - id: check-shebang-scripts-are-executable
       - id: check-executables-have-shebangs
+{%- endif %}
       # others
       - id: debug-statements
       - id: requirements-txt-fixer
