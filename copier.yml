@@ -13,6 +13,14 @@ github_org:
   type: str
   help: GitHub organization or user the repo lives under
   default: audivir
+forge:
+  type: str
+  help: Where is the repo hosted? Picks the pull request step of the update workflow
+  choices:
+    GitHub: github
+    Gitea: gitea
+  default: github
+  when: "{{ project_type != 'bootstrap' }}"
 author_name:
   type: str
   help: Author name (used in `pyproject.toml` `authors`)
