@@ -18,9 +18,14 @@ jobs:
       # add copier to path
       - run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - run: copier update --skip-answered --defaults --trust
-      - uses: peter-evans/create-pull-request@v8
+{% if forge == "gitea" %}      - uses: tools/create-gitea-pull-request@v1
+        with:
+          branch: update-copier-template
+          title: Update Copier template
+{% else %}      - uses: peter-evans/create-pull-request@v8
         with:
           commit-message: Update Copier template
           title: Update Copier template
           branch: update-copier-template
           delete-branch: true
+{% endif %}
