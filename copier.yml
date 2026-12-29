@@ -21,6 +21,11 @@ forge:
     Gitea: gitea
   default: github
   when: "{{ project_type != 'bootstrap' }}"
+gitea_url:
+  type: str
+  help: Base URL of the Gitea server, used to fetch actions hosted there
+  when: "{{ project_type != 'bootstrap' and forge == 'gitea' }}"
+  validator: "{% if not gitea_url.startswith('http') %}Enter the server's URL{% endif %}"
 author_name:
   type: str
   help: Author name (used in `pyproject.toml` `authors`)
